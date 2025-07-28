@@ -1,0 +1,165 @@
+@import url("./abstract/_global.css");
+@import url("./abstract/_variables.css");
+@import url("./abstract/_font.css");
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* main {
+  padding-top: 70px;
+} */
+
+/* header */
+header {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 70px;
+  padding: 0 80px;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .logo-wrap {
+      width: 163px;
+      img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      color: #484848;
+      li:hover {
+        a:not(.qna-btn) {
+          color: var(--main-color);
+        }
+      }
+    }
+    .qna-btn {
+      display: block;
+      width: 100px;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      color: var(--white);
+      background-color: var(--point-color);
+      &:hover {
+        background-color: rgba(171, 128, 58, 0.9)
+      }
+    }
+  }
+}
+
+footer {
+  background-color: #505050;
+  padding: 30px 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px;
+  text-align: center;
+  .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    .sns-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .copyright {
+      color: var(--gray-300);
+      .design {
+        color: #ADADAD;
+        a {
+          margin-left: 5px;
+          font-weight: var(--bold);
+        }
+      }
+    }
+  }
+}
+
+/* 공통요소 */
+/* input, button 초기설정 */
+button {
+  outline: none;
+  cursor: pointer;
+}
+
+button:disabled, button[disabled] {
+  background-color: var(--gray-500);
+  color: var(--white);
+  pointer-events: none;
+}
+
+textarea {
+  resize: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--gray-400);
+}
+
+input:focus:not([type="radio"]),
+textarea:focus {
+  outline: none;
+  border: 1px solid var(--black) !important;
+}
+
+/* 크롬 자동완성 스타일 */
+input:-webkit-autofill {
+  transition: background-color 5000s ease-in-out 0s;
+  -webkit-transition: background-color 9999s ease-out;
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+}
+
+input:-webkit-autofill[readonly] {
+  transition: background-color 5000s ease-in-out 0s;
+  -webkit-transition: background-color 9999s ease-out;
+  -webkit-box-shadow: 0 0 0 1000px var(--gray-200) inset !important;
+}
+
+input[readonly] { cursor: not-allowed; }
+input[readonly]:focus { border: 1px solid #8C8C8C; }
+
+/* 인풋넘버 화살표 없애기 */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+  cursor: text;
+}
+
+/* input 스타일 */
+.default-input {
+  padding: 10px 20px;
+  border: 1px solid var(--gray-400);
+  border-radius: 10px;
+}

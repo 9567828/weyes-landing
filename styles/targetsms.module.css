@@ -1,0 +1,58 @@
+.section {
+  width: 100%;
+  background-image: url("/imgs/target-bg.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 100px 0;
+  text-align: center;
+  color: var(--white);
+}
+
+.titWrap {
+  margin-bottom: 40px;
+}
+.subTxt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.logoTxt {
+  p {
+    font-size: 48px;
+  }
+}
+
+.bottom {
+  p:first-child {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+  p:last-child {
+    position: relative;
+    padding: 0 300px;
+    text-align: left;
+    &::after,
+    &::before {
+      position: absolute;
+      content: "";
+      width: 51px;
+      height: 51px;
+      background-image: url("/imgs/double-quotes.svg");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    &::before {
+      top: -25px;
+      left: 240px;
+    }
+    &::after {
+      transform: rotate(180deg);
+      bottom: -25px;
+      right: 240px;
+    }
+  }
+}

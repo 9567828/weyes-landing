@@ -1,0 +1,93 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+/* 영문 */
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap');
+
+.head-bold {
+  font-size: var(--head-size);
+  font-weight: var(--bold);
+  line-height: var(--lineheight140);
+  letter-spacing: var(--lettersapcing);
+}
+
+.head-medium {
+  font-size: var(--head-size);
+  font-weight: var(--medium);
+  line-height: var(--lineheight140);
+  letter-spacing: var(--lettersapcing);
+}
+
+.head-regular {
+  font-size: var(--head-size);
+  font-weight: var(--regular);
+  line-height: var(--lineheight140);
+  letter-spacing: var(--lettersapcing);
+}
+
+.title-bold {
+  font-size: var(--title-size);
+  font-weight: var(--bold);
+  line-height: var(--lineheight140);
+  letter-spacing: var(--lettersapcing);
+}
+
+.title-medium {
+  font-size: var(--title-size);
+  font-weight: var(--medium);
+  line-height: var(--lineheight140);
+  letter-spacing: var(--lettersapcing);
+}
+
+.title-regular {
+  font-size: var(--title-size);
+  font-weight: var(--regular);
+  line-height: var(--lineheight140);
+  letter-spacing: var(--lettersapcing);
+}
+
+.body-bold {
+  font-size: var(--body-size);
+  font-weight: var(--bold);
+  line-height: var(--lineheight150);
+}
+
+.body-medium {
+  font-size: var(--body-size);
+  font-weight: var(--medium);
+  line-height: var(--lineheight150);
+}
+
+.body-regular {
+  font-size: var(--body-size);
+  font-weight: var(--regular);
+  line-height: var(--lineheight150);
+}
+
+.bodyS-bold {
+  font-size: var(--bodyS-size);
+  font-weight: var(--bold);
+  line-height: var(--lineheight150);
+}
+
+.bodyS-medium {
+  font-size: var(--bodyS-size);
+  font-weight: var(--medium);
+  line-height: var(--lineheight150);
+}
+
+.bodyS-regular {
+  font-size: var(--bodyS-size);
+  font-weight: var(--regular);
+  line-height: var(--lineheight150);
+}
+
+.caption-medium {
+  font-size: var(--caption-size);
+  font-weight: var(--medium);
+  line-height: var(--lineheight150);
+}
+
+.caption-regular {
+  font-size: var(--caption-size);
+  font-weight: var(--regular);
+  line-height: var(--lineheight150);
+}
