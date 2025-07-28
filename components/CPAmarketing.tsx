@@ -1,4 +1,4 @@
-import style from "../styles/cpamarketing.module.css";
+import style from "../styles/module/cpamarketing.module.css";
 
 export default function CPAmarketing() {
   return (

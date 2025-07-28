@@ -1,4 +1,4 @@
-import style from "../styles/hero.module.css";
+import style from "../styles/module/hero.module.css";
 
 export default function Hero() {
   return (

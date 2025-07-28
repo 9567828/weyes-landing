@@ -1,4 +1,4 @@
-import style from "../styles/about.module.css";
+import style from "../styles/module/about.module.css";
 
 const contentList = [
   "단순한 광고 대행이 아닌, 고객의 성장을 함께 고민 합니다.",
