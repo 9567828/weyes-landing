@@ -1,0 +1,26 @@
+:root {
+  /* color */
+  --main-color: #3F456D;
+  --point-color: #F1C57C;
+
+  --gray-300: #E0E0E0;
+  --gray-400: #AAAAAA;
+  --gray-500: #747474;
+  --gray-700: #424242;
+  --gray-800: #383838;
+  --white: #ffffff;
+  --black: #000000;
+
+  /* font */
+  --head-size: 32px;
+  --title-size: 24px;
+  --body-size: 18px;
+  --bodyS-size: 16px;
+  --caption-size: 12px;
+  --bold: 700;
+  --medium: 500;
+  --regular: 400;
+  --lineheight140: 140%;
+  --lineheight150: 150%;
+  --lettersapcing: -0.02em;
+}
