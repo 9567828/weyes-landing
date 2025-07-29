@@ -1,4 +1,4 @@
-import style from "../styles/targetsms.module.css";
+import style from "../styles/module/targetsms.module.css";
 
 export default function TargetSMS() {
   return (

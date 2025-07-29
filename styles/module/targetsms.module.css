@@ -1,5 +1,6 @@
 .section {
   width: 100%;
+  background-attachment: fixed; /* 배경 이미지를 고정 */
   background-image: url("/imgs/target-bg.png");
   background-position: center;
   background-repeat: no-repeat;

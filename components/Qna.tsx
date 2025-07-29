@@ -1,66 +1,303 @@
-import style from "../styles/qna.module.css";
+"use client";
+
+import { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import style from "../styles/module/qna.module.css";
+import PrivateTerms from "./PrivateTerms";
 
 const checkList = [
-  { id: "bulkCheck", title: "대량문자", default: true },
-  { id: "targetCheck", title: "타겟문자", default: false },
-  { id: "cpaCheck", title: "cpa퍼포먼스 광고", default: false },
-  { id: "solutionCheck", title: "솔루션제작", default: false },
+  { id: "bulkCheckd", title: "대량문자", default: true },
+  { id: "targetCheckd", title: "타겟문자", default: false },
+  { id: "cpaCheckd", title: "cpa퍼포먼스 광고", default: false },
+  { id: "solutionCheckd", title: "솔루션제작", default: false },
 ];
 
+const emailRegex = /^[a-zA-Z0-9+-\_.]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+
 export default function Qna() {
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [emailValue, setEmailValue] = useState("");
+  const [isEmail, setIsEmail] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [isChecked, setIsChecked] = useState(false);
+  const [isRadioValue, setIsRadioValue] = useState("");
+  const [files, setFiles] = useState<File[]>([]);
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("");
+
+  const handleTermsOpen = () => {
+    setIsTermsOpen(true);
+  };
+
+  const handleTermsClose = () => {
+    setIsTermsOpen(false);
+  };
+
+  const onChangeName = (e: ChangeEvent<HTMLInputElement>) => {
+    setName(e.target.value);
+  };
+
+  const onChangeEmail = (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setEmailValue(value);
+    if (emailRegex.test(value)) {
+      setIsEmail(true);
+    } else {
+      setIsEmail(false);
+    }
+  };
+
+  const onChangePhone = (e: ChangeEvent<HTMLInputElement>) => {
+    setPhone((e.target.value = e.target.value.replace(/[^0-9]/g, "").replace(/^(\d{2,3})(\d{3,4})(\d{4})$/, `$1-$2-$3`)));
+  };
+
+  const onChangeChecked = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked) {
+      setIsChecked(true);
+    } else {
+      setIsChecked(false);
+    }
+  };
+
+  const onChangeRadio = (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    checkList.forEach((r) => {
+      r.id === value ? setIsRadioValue(r.title) : "";
+    });
+  };
+
+  const onChangeText = (e: ChangeEvent<HTMLTextAreaElement>) => {
+    setMessage(e.target.value);
+  };
+
+  const MAX_FILE_SIZE_MB = 5;
+  const MAX_TOTAL_FILES = 3;
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const selectedFiles = Array.from(e.target.files || []);
+
+    if (selectedFiles.length === 0) return;
+
+    if (selectedFiles.length > MAX_TOTAL_FILES) {
+      alert("최대 3개까지 첨부할 수 있어요.");
+      return;
+    }
+
+    const tooBig = selectedFiles.some((file) => file.size > MAX_FILE_SIZE_MB * 1024 * 1024);
+    if (tooBig) {
+      alert("각 파일은 최대 5MB까지만 업로드할 수 있어요.");
+      return;
+    }
+
+    setFiles((prev) => {
+      const currentFiles = prev || [];
+      const combined = [...currentFiles, ...selectedFiles];
+
+      if (combined.length > MAX_TOTAL_FILES) {
+        alert("최대 3개까지 첨부할 수 있어요.");
+        return currentFiles;
+      }
+
+      return combined;
+    });
+
+    e.target.value = ""; // 같은 파일 또 첨부 가능하도록 초기화
+  };
+
+  const handleRemoveFile = (index: number) => {
+    setFiles((prev) => prev?.filter((_, i) => i !== index) || []);
+  };
+
+  const convertFilesToBase64 = (files: File[]) => {
+    const promises = files.map(
+      (file) =>
+        new Promise<{ filename: string; content: string; mimetype: string }>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const base64 = (reader.result as string).split(",")[1];
+            resolve({
+              filename: file.name,
+              content: base64,
+              mimetype: file.type,
+            });
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        })
+    );
+    return Promise.all(promises);
+  };
+
+  useEffect(() => {
+    if (isTermsOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.removeProperty("overflow");
+    }
+  }, [isTermsOpen]);
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (name === "") {
+      alert("이름을 입력해주세요");
+      return;
+    }
+
+    if (emailValue === "") {
+      alert("메일을 입력해 주세요");
+      return;
+    }
+
+    if (phone === "") {
+      alert("전화번호를 입력해 주세요");
+      return;
+    }
+
+    if (isRadioValue === "") {
+      alert("문의하실 광고유형을 선택해 주세요");
+      return;
+    }
+
+    if (message === "") {
+      alert("문의 내용을 입력해 주세요");
+      return;
+    }
+
+    if (!isChecked) {
+      alert("개인정보방침에 동의해 주세요");
+      return;
+    }
+
+    const attachments = await convertFilesToBase64(files);
+
+    const res = await fetch("/api/send-email", {
+      method: "POST",
+      body: JSON.stringify({ name, emailValue, phone, isRadioValue, message, attachments }),
+      headers: { "Content-Type": "application/json" },
+    });
+
+    const result = await res.json();
+    if (result.message) {
+      alert("메일 발송에 성공했습니다. 확인 후 답변 드리겠습니다.");
+      setMessage("");
+      setName("");
+      setPhone("");
+      setEmailValue("");
+      setIsRadioValue("");
+      setFiles([]);
+      setIsChecked(false);
+    } else {
+      alert("메일 발송에 실패 했습니다. 다시 시도해 주세요");
+    }
+
+    setStatus(result.message);
+  };
+
   return (
     <section id="qna" className={style.section}>
-      <h1 className="head-bold">문의하기</h1>
-      <div className={style.bottom}>
-        <div className={style.qngImg}></div>
-        <form action="" className={style.qnaForm}>
-          <div className={style.left}>
+      <h1 className={`head-bold ${style.qnaTit}`}>문의하기</h1>
+      <form action="" className={style.qnaForm} onSubmit={handleSubmit} encType="multipart/form-data">
+        <div className={style.qnaBox}>
+          <div className={style.userInfo}>
             <div className={style.inputWrap}>
               <label htmlFor="name" className="body-medium">
                 이름
               </label>
-              <input type="text" id="name" className="default-input bodyS-medium" placeholder="이름을 입력해주세요." />
+              <input
+                type="text"
+                id="name"
+                className="default-input bodyS-medium"
+                placeholder="이름을 입력해 주세요."
+                onChange={onChangeName}
+                value={name}
+              />
             </div>
             <div className={style.inputWrap}>
               <label htmlFor="phone" className="body-medium">
                 연락처
               </label>
-              <input type="text" id="phone" className="default-input bodyS-medium" placeholder="예) 010-1234-5678" />
+              <input
+                type="tel"
+                id="phone"
+                className="default-input bodyS-medium"
+                placeholder="예) 010-1234-5678"
+                maxLength={13}
+                onChange={onChangePhone}
+                value={phone}
+              />
             </div>
-            <div className={style.radioWrapper}>
-              {checkList.map((ck, i) => (
-                <div key={i} className="check-wrap">
-                  <input type="radio" name="marketing" id={ck.id} defaultChecked={ck.default} />
-                  <label htmlFor={ck.id} className="body-medium">
-                    {ck.title}
-                  </label>
+          </div>
+          <div className="inputWrapper">
+            <div className={style.inputWrap}>
+              <label htmlFor="email" className="body-medium">
+                이메일
+              </label>
+              <input
+                type="text"
+                id="email"
+                className="default-input bodyS-medium"
+                placeholder="이메일을 입력해 주세요."
+                onChange={onChangeEmail}
+                value={emailValue}
+              />
+            </div>
+            {emailValue && !isEmail ? <div className="error">유효하지 않은 이메일 입니다.</div> : null}
+          </div>
+          <div className={style.radioWrapper}>
+            {checkList.map((ck, i) => (
+              <div key={i} className="radio-wrap">
+                <input type="radio" name="marketing" id={ck.id} value={ck.id} onChange={onChangeRadio} />
+                <label htmlFor={ck.id} className="body-medium">
+                  {ck.title}
+                </label>
+              </div>
+            ))}
+          </div>
+          <div className={style.textWrap}>
+            <label htmlFor="" className="body-medium">
+              문의사항
+            </label>
+            <textarea name="" id="" className="body-regular" onChange={onChangeText} value={message} />
+          </div>
+          <div className={style.fileWrap}>
+            <div className={style.fileUpload}>
+              <div className="body-medium">참고자료</div>
+              <label htmlFor="file" className="caption-medium">
+                파일첨부
+              </label>
+              <input type="file" name="file" id="file" onChange={handleFileChange} multiple />
+            </div>
+            <div className={style.uploadList}>
+              {files.map((f, i) => (
+                <div key={i}>
+                  <p>{f.name}</p>
+                  <button onClick={() => handleRemoveFile(i)}>
+                    <img src="/imgs/icons/ic_trash3-fill.svg" alt="첨부삭제" />
+                  </button>
                 </div>
               ))}
             </div>
           </div>
-          <div className={style.right}>
-            <div className={style.textWrap}>
-              <label htmlFor="" className="body-medium">
-                문의사항
+        </div>
+        <div className={style.btnWrap}>
+          <div className={style.inputWrap}>
+            <input type="checkbox" name="agreeTerms" id="agreeTerms" onChange={onChangeChecked} checked={isChecked} />
+            <div className={style.labelWrap}>
+              <label htmlFor="agreeTerms" className="body-medium">
+                개인정보 수집 및 이용에 동의합니다.
               </label>
-              <textarea name="" id="" className="body-regular"></textarea>
-            </div>
-            <div className={style.fileWrap}>
-              <div className={style.fileUpload}>
-                <div className="body-medium">참고자료</div>
-                <label htmlFor="file" className="caption-medium">
-                  파일첨부
-                  {/* <img src="/imgs/icons/ic_plus-lg.svg" alt="파일첨부" /> */}
-                </label>
-                <input type="file" name="file" id="file" />
-              </div>
-              <div className={style.uploadList}>
-                <p>ddd</p>
+              <div onClick={handleTermsOpen}>
+                <img src="/imgs/icons/ic_caret-right-fill.svg" alt="개인정보동의약관버튼" />
               </div>
             </div>
           </div>
-        </form>
-      </div>
+          <button type="submit" className={`body-medium ${style.submitBtn}`}>
+            문의신청하기
+          </button>
+        </div>
+      </form>
+      {isTermsOpen ? <PrivateTerms onClick={handleTermsClose} /> : null}
     </section>
   );
 }

@@ -1,0 +1,148 @@
+.section {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 100px 80px;
+  .qnaTit {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .qngImg {
+    background-image: url("/imgs/qna_img.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 572px;
+    height: 465px;
+    border-radius: 24px;
+  }
+}
+
+.qnaForm {
+  width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  label {
+    cursor: pointer;
+  }
+}
+
+.qnaBox {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  .inputWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.userInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.radioWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.textWrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 4px;
+  textarea {
+    height: 135px;
+    padding: 10px;
+    border: 1px solid var(--gray-400);
+    border-radius: 10px;
+  }
+}
+
+.fileWrap {
+  .fileUpload {
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    label {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--gray-400);
+      background-color: var(--white);
+      cursor: pointer;
+    }
+    input {
+      display: none;
+    }
+  }
+
+  .uploadList {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 10px;
+    div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      button {
+        width: 20px;
+        height: 20px;
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+  }
+}
+
+.btnWrap {
+  width: 100%;
+  .inputWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    .labelWrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      div {
+        line-height: 10px;
+        cursor: pointer;
+      }
+    }
+  }
+  .submitBtn {
+    width: 100%;
+    padding: 5px 0;
+    border-radius: 10px;
+    background-color: var(--main-color);
+    color: var(--white);
+    &:hover {
+      background-color: #323652;
+    }
+  }
+}

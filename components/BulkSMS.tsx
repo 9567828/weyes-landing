@@ -1,4 +1,4 @@
-import style from "../styles/bulksms.module.css";
+import style from "../styles/module/bulksms.module.css";
 
 const cardList = [
   {

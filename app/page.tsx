@@ -11,9 +11,9 @@ export default function Home() {
   return (
     <>
       <Header />
+      <Hero />
+      <About />
       <main>
-        <Hero />
-        <About />
         <BulkSMS />
         <TargetSMS />
         <CPAmarketing />
