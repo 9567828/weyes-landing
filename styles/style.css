@@ -106,7 +106,15 @@ footer {
 
 /* 공통요소 */
 /* input, button 초기설정 */
-button,
+button {
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
 button:focus,
 button:focus-visible {
   outline: none;
@@ -215,4 +223,13 @@ input[type='radio']:checked {
 [type="checkbox"]:checked {
     border-color: #3F456D;
     background-color: #3F456D;
+}
+
+/* 에러문구 */
+.error {
+  font-size: var(--bodyS-size);
+  line-height: var(--lineheight140);
+  font-weight: var(--regular);
+  padding: 3px 4px;
+  color: var(--red);
 }
