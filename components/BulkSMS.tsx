@@ -1,4 +1,10 @@
+"use client";
+
+import { useAnimation, Variants } from "motion/react";
 import style from "../styles/module/bulksms.module.css";
+import { useInView } from "react-intersection-observer";
+import { useEffect } from "react";
+import { motion } from "framer-motion";
 
 const cardList = [
   {
@@ -27,9 +33,40 @@ const cardList = [
   },
 ];
 
+const textVariants: Variants = {
+  hidden: { opacity: 0, transform: "scale(0)" },
+  visible: {
+    transform: "scale(1)",
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.5, // 자식 사이 간격
+      delayChildren: 0.3, // 첫 시작 지연
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, transform: "scale(0)" },
+  visible: { opacity: 1, transform: "scale(1)" },
+};
+
 export default function BulkSMS() {
+  const controls = useAnimation();
+
+  const { ref, inView } = useInView({
+    triggerOnce: false,
+    threshold: 0.3,
+  });
+  useEffect(() => {
+    if (inView) {
+      controls.start("visible");
+    } else {
+      controls.start("hidden");
+    }
+  }, [inView, controls]);
+
   return (
-    <section id="bulk" className={style.section}>
+    <section id="bulk" className={style.section} ref={ref}>
       <div className={`head-medium ${style.tit}`}>
         <p>쉽고 빠르게! 가장 효과적인 마케팅 대량문자</p>
         <div className={style.titSecond}>
@@ -68,9 +105,9 @@ export default function BulkSMS() {
           <p>가 함께합니다.</p>
         </div>
       </div>
-      <div className={style.cardWrap}>
+      <motion.div className={style.cardWrap} initial="hidden" animate={controls} variants={textVariants}>
         {cardList.map((c, i) => (
-          <div key={i} className={style.card}>
+          <motion.div key={i} variants={item} className={style.card}>
             <div className={style.iconWrap} style={{ backgroundColor: `${c.bgColor}` }}>
               <img src={c.src} alt="대량문자" />
             </div>
@@ -78,9 +115,9 @@ export default function BulkSMS() {
               <p className={`title-bold ${style.subTit}`}>{c.tit}</p>
               <p className="body-medium">{c.content}</p>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

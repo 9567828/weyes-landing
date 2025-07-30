@@ -75,3 +75,19 @@
   width: 100%;
   height: 20px;
 }
+
+@media (max-width: 480px) {
+  .termsContainer {
+    padding: 20px;
+  }
+  .termsInner {
+    height: 430px;
+  }
+  .termsBox {
+    max-width: 100%;
+    height: 530px;
+    margin-top: 60px;
+    position: unset;
+    transform: translate(0)
+  }
+}

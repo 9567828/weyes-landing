@@ -2,6 +2,7 @@
 
 import { useScroll } from "@/hooks/useScroll";
 import { useState } from "react";
+import { motion } from "framer-motion";
 
 const menuList = [
   { href: "#about", name: "회사소개" },
@@ -46,32 +47,38 @@ export default function Header() {
           </a>
         </nav>
       </header>
-      {isOpen ? (
-        <aside className="lnb-container">
-          <div className="lnb-wrap">
-            <div className="lnb-head">
-              <div className="logo-img">
-                <img src="/imgs/icons/logo-symbol.svg" alt="위예스로고" />
-              </div>
-              <button onClick={() => handleOpenSide("close")}>
-                <img src="/imgs/icons/ic_Close_lnb.svg" alt="메뉴닫기" />
-              </button>
+      <motion.aside
+        className="lnb-container"
+        initial={{ visibility: "hidden" }}
+        animate={{ visibility: isOpen ? "visible" : "hidden" }}
+      >
+        <motion.div
+          className="lnb-wrap"
+          initial={{ transform: "translateX(-250px)" }}
+          animate={{ transform: isOpen ? "translateX(0)" : "translateX(-250px)" }}
+        >
+          <div className="lnb-head">
+            <div className="logo-img">
+              <img src="/imgs/icons/logo-symbol.svg" alt="위예스로고" />
             </div>
-            <ul>
-              {menuList.map((menu, i) => (
-                <li key={i} className="menu-list">
-                  <a href={menu.href} className="body-medium">
-                    {menu.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <a href="#qna" className="qna-btn body-medium">
-              문의하기
-            </a>
+            <button onClick={() => handleOpenSide("close")}>
+              <img src="/imgs/icons/ic_Close_lnb.svg" alt="메뉴닫기" />
+            </button>
           </div>
-        </aside>
-      ) : null}
+          <ul>
+            {menuList.map((menu, i) => (
+              <li key={i} className="menu-list">
+                <a href={menu.href} className="body-medium">
+                  {menu.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="#qna" className="qna-btn body-medium">
+            문의하기
+          </a>
+        </motion.div>
+      </motion.aside>
     </>
   );
 }
