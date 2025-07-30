@@ -1,4 +1,9 @@
+"use client";
+
+import { useInView } from "react-intersection-observer";
 import style from "../styles/module/about.module.css";
+import { motion, useAnimation } from "framer-motion";
+import { useEffect } from "react";
 
 const contentList = [
   "단순한 광고 대행이 아닌, 고객의 성장을 함께 고민 합니다.",
@@ -8,9 +13,39 @@ const contentList = [
   "항상 ‘할 수 있다'는 해답 YES를 준비합니다.",
 ];
 
+const container = {
+  hidden: { opacity: 1 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.5, // 자식 사이 간격
+      delayChildren: 0.3, // 첫 시작 지연
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
+
 export default function About() {
+  const controls = useAnimation();
+
+  const { ref, inView } = useInView({
+    triggerOnce: false,
+    threshold: 0.3,
+  });
+  useEffect(() => {
+    if (inView) {
+      controls.start("visible");
+    } else {
+      controls.start("hidden");
+    }
+  }, [inView, controls]);
+
   return (
-    <section id="about" className={style.section}>
+    <section id="about" className={style.section} ref={ref}>
       {/* <div className={style.bg}></div> */}
       <div className={style.column}>
         <p className={`head-medium ${style.head}`}>
@@ -64,14 +99,14 @@ export default function About() {
               </div>
               <p className="title-medium">대표님의 성공, 우리의 대답은 언제나 YES입니다.</p>
             </div>
-            <div className={style.content}>
+            <motion.div className={style.content} variants={container} initial="hidden" animate={controls}>
               {contentList.map((txt, i) => (
-                <div key={i}>
+                <motion.div key={i} variants={item}>
                   <img src="/imgs/icons/ic_check-square-fill.svg" alt="체크" />
                   <p className={`body-medium ${style.txt}`}>{txt}</p>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

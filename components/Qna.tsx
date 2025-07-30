@@ -225,6 +225,7 @@ export default function Qna() {
                 id="phone"
                 className="default-input bodyS-medium"
                 placeholder="예) 010-1234-5678"
+                autoComplete="off"
                 maxLength={13}
                 onChange={onChangePhone}
                 value={phone}
@@ -241,6 +242,7 @@ export default function Qna() {
                 id="email"
                 className="default-input bodyS-medium"
                 placeholder="이메일을 입력해 주세요."
+                autoComplete="off"
                 onChange={onChangeEmail}
                 value={emailValue}
               />
@@ -253,6 +255,7 @@ export default function Qna() {
                 <input
                   type="radio"
                   name="marketing"
+                  autoComplete="off"
                   id={ck.id}
                   value={ck.id}
                   defaultChecked={ck.default}
@@ -282,7 +285,7 @@ export default function Qna() {
               {files.map((f, i) => (
                 <div key={i}>
                   <p>{f.name}</p>
-                  <button onClick={() => handleRemoveFile(i)}>
+                  <button type="button" onClick={() => handleRemoveFile(i)}>
                     <img src="/imgs/icons/ic_trash3-fill.svg" alt="첨부삭제" />
                   </button>
                 </div>

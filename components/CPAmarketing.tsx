@@ -1,4 +1,11 @@
+"use client";
+
+import { Variants } from "motion";
 import style from "../styles/module/cpamarketing.module.css";
+import { useAnimation } from "motion/react";
+import { useInView } from "react-intersection-observer";
+import { useEffect } from "react";
+import { motion } from "framer-motion";
 
 const cardList = [
   {
@@ -21,9 +28,40 @@ const cardList = [
   },
 ];
 
+const textVariants: Variants = {
+  hidden: { opacity: 0, x: 0 },
+  visible: {
+    x: 20,
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.5,
+      delayChildren: 0.3,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, x: 0 },
+  visible: { opacity: 1, x: 20 },
+};
+
 export default function CPAmarketing() {
+  const controls = useAnimation();
+
+  const { ref, inView } = useInView({
+    triggerOnce: false,
+    threshold: 0.3,
+  });
+  useEffect(() => {
+    if (inView) {
+      controls.start("visible");
+    } else {
+      controls.start("hidden");
+    }
+  }, [inView, controls]);
+
   return (
-    <section id="cpa" className={style.section}>
+    <section id="cpa" className={style.section} ref={ref}>
       <div className={style.titleWrap}>
         <div className={style.title}>
           <svg width="168" height="37" viewBox="0 0 168 37" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -54,9 +92,9 @@ export default function CPAmarketing() {
       </div>
       <div className={style.content}>
         <div className={style.right}>
-          <div className={style.textCardWrap}>
+          <motion.div className={style.textCardWrap} initial="hidden" animate={controls} variants={textVariants}>
             {cardList.map((c, i) => (
-              <div key={i} className={style.card}>
+              <motion.div key={i} variants={item} className={style.card}>
                 <div className={style.cardHead}>
                   <div className={style.iconWrap} style={{ backgroundColor: `${c.bgColor}` }}>
                     <img src={c.src} alt={c.title} />
@@ -64,9 +102,9 @@ export default function CPAmarketing() {
                   <p className="body-bold">{c.title}</p>
                 </div>
                 <p className={`bodyS-medium ${style.contentTxt}`}>{c.content}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
           <p className="title-medium" style={{ textAlign: "center" }}>
             확실한 성과를 원하는 순간, 답은 WEYES CPA입니다.
           </p>
