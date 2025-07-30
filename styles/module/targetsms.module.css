@@ -1,5 +1,6 @@
 .section {
   width: 100%;
+  height: 100%;
   background-attachment: fixed; /* 배경 이미지를 고정 */
   background-image: url("/imgs/target-bg.png");
   background-position: center;
@@ -8,6 +9,13 @@
   padding: 100px 0;
   text-align: center;
   color: var(--white);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 80px;
+  margin: 0 auto;
 }
 
 .titWrap {
@@ -33,8 +41,7 @@
   }
   p:last-child {
     position: relative;
-    padding: 0 300px;
-    text-align: left;
+    text-align: justify;
     &::after,
     &::before {
       position: absolute;
@@ -48,12 +55,39 @@
     }
     &::before {
       top: -25px;
-      left: 240px;
+      left: -55px;
     }
     &::after {
       transform: rotate(180deg);
       bottom: -25px;
-      right: 240px;
+      right: -50px;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .section {
+    background-attachment: scroll;
+  }
+  .titHead {
+    font-size: 20px;
+  }
+  .subTxt {
+    gap: 8px;
+    p {
+      font-size: 24px;
+    }
+    svg {
+      width: 80px;
+    }
+  }
+  .bottom {
+    p:first-child {
+      font-size: 20px;
+      font-weight: var(--medium);
+    }
+    p:last-child {
+      font-size: var(--captionL-size);
     }
   }
 }

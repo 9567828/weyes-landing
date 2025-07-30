@@ -3,6 +3,7 @@
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import style from "../styles/module/qna.module.css";
 import PrivateTerms from "./PrivateTerms";
+import useMediaQuery from "@/utils/useMediaQuery";
 
 const checkList = [
   { id: "bulkCheckd", title: "대량문자", default: true },
@@ -24,6 +25,7 @@ export default function Qna() {
   const [files, setFiles] = useState<File[]>([]);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
+  const isMobile = useMediaQuery("(max-width: 960px)");
 
   const handleTermsOpen = () => {
     setIsTermsOpen(true);
@@ -201,14 +203,15 @@ export default function Qna() {
         <div className={style.qnaBox}>
           <div className={style.userInfo}>
             <div className={style.inputWrap}>
-              <label htmlFor="name" className="body-medium">
+              <label htmlFor="inputName" className="body-medium">
                 이름
               </label>
               <input
                 type="text"
-                id="name"
+                id="inputName"
                 className="default-input bodyS-medium"
                 placeholder="이름을 입력해 주세요."
+                autoComplete="off"
                 onChange={onChangeName}
                 value={name}
               />
@@ -247,7 +250,14 @@ export default function Qna() {
           <div className={style.radioWrapper}>
             {checkList.map((ck, i) => (
               <div key={i} className="radio-wrap">
-                <input type="radio" name="marketing" id={ck.id} value={ck.id} onChange={onChangeRadio} />
+                <input
+                  type="radio"
+                  name="marketing"
+                  id={ck.id}
+                  value={ck.id}
+                  defaultChecked={ck.default}
+                  onChange={onChangeRadio}
+                />
                 <label htmlFor={ck.id} className="body-medium">
                   {ck.title}
                 </label>
@@ -266,7 +276,7 @@ export default function Qna() {
               <label htmlFor="file" className="caption-medium">
                 파일첨부
               </label>
-              <input type="file" name="file" id="file" onChange={handleFileChange} multiple />
+              <input type="file" name="file" id="file" onChange={handleFileChange} multiple key={files.length} />
             </div>
             <div className={style.uploadList}>
               {files.map((f, i) => (
@@ -282,9 +292,16 @@ export default function Qna() {
         </div>
         <div className={style.btnWrap}>
           <div className={style.inputWrap}>
-            <input type="checkbox" name="agreeTerms" id="agreeTerms" onChange={onChangeChecked} checked={isChecked} />
+            <input
+              type="checkbox"
+              name="agreeTerms"
+              id="agreeTerms"
+              onChange={onChangeChecked}
+              checked={isChecked}
+              autoComplete="off"
+            />
             <div className={style.labelWrap}>
-              <label htmlFor="agreeTerms" className="body-medium">
+              <label htmlFor="agreeTerms" className={isMobile ? "captionL-medium" : "body-medium"}>
                 개인정보 수집 및 이용에 동의합니다.
               </label>
               <div onClick={handleTermsOpen}>

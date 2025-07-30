@@ -1,36 +1,77 @@
 "use client";
 
 import { useScroll } from "@/hooks/useScroll";
+import { useState } from "react";
+
+const menuList = [
+  { href: "#about", name: "회사소개" },
+  { href: "#bulk", name: "대량문자" },
+  { href: "#target", name: "타겟문자" },
+  { href: "#cpa", name: "CPA" },
+];
 
 export default function Header() {
+  const [isOpen, setIsOpen] = useState(false);
   const { y } = useScroll();
 
+  const handleOpenSide = (condition: string) => {
+    if (condition === "open") {
+      setIsOpen(true);
+    } else {
+      setIsOpen(false);
+    }
+  };
+
   return (
-    <header className={y >= 890 ? "white" : undefined}>
-      <nav>
-        <div className="logo-wrap">
-          <a href="#hero">
-            <img src="/imgs/icons/logo-vertical.svg" alt="로고" />
+    <>
+      <header className={y >= 890 ? "white" : undefined}>
+        <nav>
+          <button className="tab-menu" onClick={() => handleOpenSide("open")}>
+            <img src="imgs/icons/ic_Menu.svg" alt="메뉴버튼" />
+          </button>
+          <div className="logo-wrap">
+            <a href="#hero">
+              <img src="/imgs/icons/logo-vertical.svg" alt="로고" />
+            </a>
+          </div>
+          <ul className="body-medium web-menu">
+            {menuList.map((menu, i) => (
+              <li key={i}>
+                <a href={menu.href}>{menu.name}</a>
+              </li>
+            ))}
+          </ul>
+          <a href="#qna" className="qna-btn body-medium mobile">
+            문의하기
           </a>
-        </div>
-        <ul className="body-medium">
-          <li>
-            <a href="#about">회사소개</a>
-          </li>
-          <li>
-            <a href="#bulk">대량문자</a>
-          </li>
-          <li>
-            <a href="#target">타겟문자</a>
-          </li>
-          <li>
-            <a href="#cpa">CPA</a>
-          </li>
-        </ul>
-        <a href="#qna" className="qna-btn body-medium">
-          문의하기
-        </a>
-      </nav>
-    </header>
+        </nav>
+      </header>
+      {isOpen ? (
+        <aside className="lnb-container">
+          <div className="lnb-wrap">
+            <div className="lnb-head">
+              <div className="logo-img">
+                <img src="/imgs/icons/logo-symbol.svg" alt="위예스로고" />
+              </div>
+              <button onClick={() => handleOpenSide("close")}>
+                <img src="/imgs/icons/ic_Close_lnb.svg" alt="메뉴닫기" />
+              </button>
+            </div>
+            <ul>
+              {menuList.map((menu, i) => (
+                <li key={i} className="menu-list">
+                  <a href={menu.href} className="body-medium">
+                    {menu.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href="#qna" className="qna-btn body-medium">
+              문의하기
+            </a>
+          </div>
+        </aside>
+      ) : null}
+    </>
   );
 }
