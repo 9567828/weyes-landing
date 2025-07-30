@@ -80,6 +80,18 @@
   line-height: var(--lineheight150);
 }
 
+.captionL-medium {
+  font-size: var(--captionL-size);
+  font-weight: var(--medium);
+  line-height: var(--lineheight150);
+}
+
+.captionL-regular {
+  font-size: var(--captionL-size);
+  font-weight: var(--regular);
+  line-height: var(--lineheight150);
+}
+
 .caption-medium {
   font-size: var(--caption-size);
   font-weight: var(--medium);
