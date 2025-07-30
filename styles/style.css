@@ -82,14 +82,20 @@ header {
 }
 
 .lnb-container {
-  position: fixed;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.469);
+  position: fixed;
+  top: 0;
+  left: 0; 
   z-index: 200;
+  .lnb-bg {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.469);
+  }
   .lnb-wrap {
+    position: absolute;
+    top: 0;
     width: 230px;
     height: 100%;
     background-color: var(--white);

@@ -25,7 +25,7 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: -20 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -46,7 +46,6 @@ export default function About() {
 
   return (
     <section id="about" className={style.section} ref={ref}>
-      {/* <div className={style.bg}></div> */}
       <div className={style.column}>
         <p className={`head-medium ${style.head}`}>
           WEYES는 ‘We Yes, 우리는 할 수 있다’는

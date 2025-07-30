@@ -6,8 +6,8 @@ import { motion } from "framer-motion";
 
 const menuList = [
   { href: "#about", name: "회사소개" },
-  { href: "#bulk", name: "대량문자" },
-  { href: "#target", name: "타겟문자" },
+  { href: "#bulk", name: "대량/타겟문자" },
+  // { href: "#target", name: "타겟문자" },
   { href: "#cpa", name: "CPA" },
 ];
 
@@ -52,15 +52,16 @@ export default function Header() {
         initial={{ visibility: "hidden" }}
         animate={{ visibility: isOpen ? "visible" : "hidden" }}
       >
+        <div className="lnb-bg" onClick={() => handleOpenSide("close")}></div>
         <motion.div
           className="lnb-wrap"
           initial={{ transform: "translateX(-250px)" }}
           animate={{ transform: isOpen ? "translateX(0)" : "translateX(-250px)" }}
         >
           <div className="lnb-head">
-            <div className="logo-img">
+            <a href="#hero" className="logo-img">
               <img src="/imgs/icons/logo-symbol.svg" alt="위예스로고" />
-            </div>
+            </a>
             <button onClick={() => handleOpenSide("close")}>
               <img src="/imgs/icons/ic_Close_lnb.svg" alt="메뉴닫기" />
             </button>

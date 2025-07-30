@@ -29,9 +29,8 @@ const cardList = [
 ];
 
 const textVariants: Variants = {
-  hidden: { opacity: 0, x: 0 },
+  hidden: { opacity: 0 },
   visible: {
-    x: 20,
     opacity: 1,
     transition: {
       staggerChildren: 0.5,
@@ -41,8 +40,8 @@ const textVariants: Variants = {
 };
 
 const item = {
-  hidden: { opacity: 0, x: 0 },
-  visible: { opacity: 1, x: 20 },
+  hidden: { opacity: 0, x: -20 },
+  visible: { opacity: 1, x: 0 },
 };
 
 export default function CPAmarketing() {
