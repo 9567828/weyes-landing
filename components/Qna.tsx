@@ -23,6 +23,7 @@ export default function Qna() {
   const [isChecked, setIsChecked] = useState(false);
   const [isRadioValue, setIsRadioValue] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  // const [ext, setExt] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const isMobile = useMediaQuery("(max-width: 960px)");
@@ -103,7 +104,7 @@ export default function Qna() {
       return combined;
     });
 
-    e.target.value = ""; // 같은 파일 또 첨부 가능하도록 초기화
+    e.target.value = "";
   };
 
   const handleRemoveFile = (index: number) => {
@@ -137,6 +138,32 @@ export default function Qna() {
       document.body.style.removeProperty("overflow");
     }
   }, [isTermsOpen]);
+
+  // const getFileExt = () => {
+  //   let name;
+  //   let ext;
+  //   files.forEach((f) => {
+  //     name = f.name;
+  //     ext = name.substring(name.lastIndexOf(".") + 1, name.length);
+  //   });
+
+  //   return ext;
+  // };
+
+  // 파일의 확장자
+  const getFileExtension = (fileName: string): string => {
+    const parts = fileName.split(".");
+    return parts.length > 1 ? `.${parts.pop()}` : "";
+  };
+
+  // 확장자 없는 파일명
+  const getFileNameWithoutExtension = (fileName: string): string => {
+    const parts = fileName.split(".");
+    if (parts.length > 1) {
+      parts.pop();
+    }
+    return parts.join(".");
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -279,12 +306,16 @@ export default function Qna() {
               <label htmlFor="file" className="caption-medium">
                 파일첨부
               </label>
+              <p className="caption-regular">(최대3개 / 각 파일 5MB 까지)</p>
               <input type="file" name="file" id="file" onChange={handleFileChange} multiple key={files.length} />
             </div>
             <div className={style.uploadList}>
               {files.map((f, i) => (
-                <div key={i}>
-                  <p>{f.name}</p>
+                <div key={i} className={style.file}>
+                  <div>
+                    <p className={style.eclips}>{getFileNameWithoutExtension(f.name)}</p>
+                    <p>{getFileExtension(f.name)}</p>
+                  </div>
                   <button type="button" onClick={() => handleRemoveFile(i)}>
                     <img src="/imgs/icons/ic_trash3-fill.svg" alt="첨부삭제" />
                   </button>
