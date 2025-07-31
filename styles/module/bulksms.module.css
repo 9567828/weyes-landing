@@ -16,11 +16,15 @@
 }
 
 .tit {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
   .titSecond {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 10px;
     gap: 12px;
   }
 

@@ -63,11 +63,12 @@ header {
   }
 }
 
-.qna-btn {
+.primary-btn {
   display: block;
-  width: 100px;
+  width: fit-content;
+  height: auto;
   border-radius: 10px;
-  padding: 10px;
+  padding: 10px 20px;
   text-align: center;
   color: var(--white);
   background-color: var(--point-color);
@@ -312,4 +313,22 @@ input[type='radio']:checked {
   font-weight: var(--regular);
   padding: 3px 4px;
   color: var(--red);
+}
+
+/* 플로팅버튼 */
+.floating-btn {
+  display: block;
+  position: fixed;
+  bottom: 50px;
+  right: 5%;
+  width: 50px;
+  height: 50px;
+  background-color: #7131E0;
+  border-radius: 13px;
+  img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }

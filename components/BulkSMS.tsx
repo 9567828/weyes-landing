@@ -5,6 +5,7 @@ import style from "../styles/module/bulksms.module.css";
 import { useInView } from "react-intersection-observer";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
+import PrimaryBtn from "./common/PrimaryBtn";
 
 const cardList = [
   {
@@ -104,6 +105,7 @@ export default function BulkSMS() {
             </div>
             <p>가 함께합니다.</p>
           </div>
+          <PrimaryBtn href="https://happysms.co.kr/" label="지금시작하기" isBlank={true} target="_blank" />
         </div>
         <motion.div className={style.cardWrap} initial="hidden" animate={controls} variants={textVariants}>
           {cardList.map((c, i) => (

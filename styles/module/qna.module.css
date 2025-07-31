@@ -48,6 +48,14 @@
     flex-direction: column;
     gap: 4px;
   }
+  label {
+    span {
+      font-size: var(--captionL-size);
+      font-weight: var(--regular);
+      color: var(--red);
+      margin-left: 5px;
+    }
+  }
 }
 
 .userInfo {

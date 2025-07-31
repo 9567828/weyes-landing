@@ -5,6 +5,10 @@ import style from "../styles/module/qna.module.css";
 import PrivateTerms from "./PrivateTerms";
 import useMediaQuery from "@/utils/useMediaQuery";
 
+interface IQna {
+  qnaRef: any;
+}
+
 const checkList = [
   { id: "bulkCheckd", title: "대량문자", default: true },
   { id: "targetCheckd", title: "타겟문자", default: false },
@@ -14,7 +18,7 @@ const checkList = [
 
 const emailRegex = /^[a-zA-Z0-9+-\_.]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
 
-export default function Qna() {
+export default function Qna({ qnaRef }: IQna) {
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [name, setName] = useState("");
   const [emailValue, setEmailValue] = useState("");
@@ -23,7 +27,6 @@ export default function Qna() {
   const [isChecked, setIsChecked] = useState(false);
   const [isRadioValue, setIsRadioValue] = useState("");
   const [files, setFiles] = useState<File[]>([]);
-  // const [ext, setExt] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const isMobile = useMediaQuery("(max-width: 960px)");
@@ -139,17 +142,6 @@ export default function Qna() {
     }
   }, [isTermsOpen]);
 
-  // const getFileExt = () => {
-  //   let name;
-  //   let ext;
-  //   files.forEach((f) => {
-  //     name = f.name;
-  //     ext = name.substring(name.lastIndexOf(".") + 1, name.length);
-  //   });
-
-  //   return ext;
-  // };
-
   // 파일의 확장자
   const getFileExtension = (fileName: string): string => {
     const parts = fileName.split(".");
@@ -224,14 +216,14 @@ export default function Qna() {
   };
 
   return (
-    <section id="qna" className={style.section}>
+    <section id="qna" className={style.section} ref={qnaRef}>
       <h1 className={`head-bold ${style.qnaTit}`}>문의하기</h1>
       <form action="" className={style.qnaForm} onSubmit={handleSubmit} encType="multipart/form-data">
         <div className={style.qnaBox}>
           <div className={style.userInfo}>
             <div className={style.inputWrap}>
               <label htmlFor="inputName" className="body-medium">
-                이름
+                이름<span>*</span>
               </label>
               <input
                 type="text"
@@ -245,7 +237,7 @@ export default function Qna() {
             </div>
             <div className={style.inputWrap}>
               <label htmlFor="phone" className="body-medium">
-                연락처
+                연락처<span>*</span>
               </label>
               <input
                 type="tel"
@@ -262,7 +254,7 @@ export default function Qna() {
           <div className="inputWrapper">
             <div className={style.inputWrap}>
               <label htmlFor="email" className="body-medium">
-                이메일
+                이메일<span>*</span>
               </label>
               <input
                 type="text"
@@ -295,10 +287,10 @@ export default function Qna() {
             ))}
           </div>
           <div className={style.textWrap}>
-            <label htmlFor="" className="body-medium">
-              문의사항
+            <label htmlFor="qnaContent" className="body-medium">
+              문의사항<span>*</span>
             </label>
-            <textarea name="" id="" className="body-regular" onChange={onChangeText} value={message} />
+            <textarea name="qnaContent" id="qnaContent" className="body-regular" onChange={onChangeText} value={message} />
           </div>
           <div className={style.fileWrap}>
             <div className={style.fileUpload}>

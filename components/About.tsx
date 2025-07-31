@@ -4,6 +4,7 @@ import { useInView } from "react-intersection-observer";
 import style from "../styles/module/about.module.css";
 import { motion, useAnimation } from "framer-motion";
 import { useEffect } from "react";
+import PrimaryBtn from "./common/PrimaryBtn";
 
 const contentList = [
   "단순한 광고 대행이 아닌, 고객의 성장을 함께 고민 합니다.",
@@ -105,6 +106,13 @@ export default function About() {
                   <p className={`body-medium ${style.txt}`}>{txt}</p>
                 </motion.div>
               ))}
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: contentList.length * 0.5 + 0.3 }}
+            >
+              <PrimaryBtn href="#qna" label="문의하기" />
             </motion.div>
           </div>
         </div>

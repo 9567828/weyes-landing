@@ -3,6 +3,7 @@
 import { useScroll } from "@/hooks/useScroll";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import PrimaryBtn from "./PrimaryBtn";
 
 const menuList = [
   { href: "#about", name: "회사소개" },
@@ -42,9 +43,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a href="#qna" className="qna-btn body-medium mobile">
-            문의하기
-          </a>
+          <PrimaryBtn href="#qna" className="qna-btn mobile" label="문의하기" />
         </nav>
       </header>
       <motion.aside
@@ -75,9 +74,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a href="#qna" className="qna-btn body-medium">
-            문의하기
-          </a>
+          <PrimaryBtn href="#qna" className="qna-btn" label="문의하기" target="" />
         </motion.div>
       </motion.aside>
     </>
