@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     siteName: "위예스(WEYES)",
     images: [
       {
-        url: "/imgs/og-poster.png",
+        url: "https://weyes.co.kr/imgs/og_poster.png",
         width: 1200,
         height: 600,
         alt: "위예스 광고대행사",
