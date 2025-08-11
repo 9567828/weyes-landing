@@ -16,6 +16,8 @@ const checkList = [
   { id: "solutionCheckd", title: "솔루션제작", default: false },
 ];
 
+type MarketingId = (typeof checkList)[number]["id"];
+
 const emailRegex = /^[a-zA-Z0-9+-\_.]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
 
 export default function Qna({ qnaRef }: IQna) {
@@ -24,8 +26,11 @@ export default function Qna({ qnaRef }: IQna) {
   const [emailValue, setEmailValue] = useState("");
   const [isEmail, setIsEmail] = useState(false);
   const [phone, setPhone] = useState("");
-  const [isChecked, setIsChecked] = useState(false);
+  const [isAgreed, setisAgreed] = useState(false);
   const [isRadioValue, setIsRadioValue] = useState("");
+  const [selectedId, setSelectedId] = useState<MarketingId>(
+    (checkList.find((c) => c.default)?.id as MarketingId) ?? "bulkCheckd"
+  );
   const [files, setFiles] = useState<File[]>([]);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
@@ -59,18 +64,23 @@ export default function Qna({ qnaRef }: IQna) {
 
   const onChangeChecked = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) {
-      setIsChecked(true);
+      setisAgreed(true);
     } else {
-      setIsChecked(false);
+      setisAgreed(false);
     }
   };
 
   const onChangeRadio = (e: ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    checkList.forEach((r) => {
-      r.id === value ? setIsRadioValue(r.title) : "";
-    });
+    const value = e.target.value as MarketingId;
+    setSelectedId(value);
+    const found = checkList.find((r) => r.id === value);
+    setIsRadioValue(found ? found.title : "");
   };
+
+  useEffect(() => {
+    const init = checkList.find((c) => c.id === selectedId);
+    if (init) setIsRadioValue(init.title);
+  }, []);
 
   const onChangeText = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setMessage(e.target.value);
@@ -185,7 +195,7 @@ export default function Qna({ qnaRef }: IQna) {
       return;
     }
 
-    if (!isChecked) {
+    if (!isAgreed) {
       alert("개인정보방침에 동의해 주세요");
       return;
     }
@@ -207,9 +217,10 @@ export default function Qna({ qnaRef }: IQna) {
       setEmailValue("");
       setIsRadioValue("");
       setFiles([]);
-      setIsChecked(false);
+      setisAgreed(false);
     } else {
       alert("메일 발송에 실패 했습니다. 다시 시도해 주세요");
+      console.error(result.error);
     }
 
     setStatus(result.message);
@@ -274,11 +285,11 @@ export default function Qna({ qnaRef }: IQna) {
                 <input
                   type="radio"
                   name="marketing"
-                  autoComplete="off"
                   id={ck.id}
                   value={ck.id}
-                  defaultChecked={ck.default}
+                  checked={selectedId === ck.id}
                   onChange={onChangeRadio}
+                  autoComplete="off"
                 />
                 <label htmlFor={ck.id} className="body-medium">
                   {ck.title}
@@ -323,7 +334,7 @@ export default function Qna({ qnaRef }: IQna) {
               name="agreeTerms"
               id="agreeTerms"
               onChange={onChangeChecked}
-              checked={isChecked}
+              checked={isAgreed}
               autoComplete="off"
             />
             <div className={style.labelWrap}>
