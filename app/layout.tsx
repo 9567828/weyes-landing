@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "WEYES | 위예스 마케팅 파트너",
     description: "스마트 마케팅 광고대행사",
-    // url: "weyes.co.kr",
+    url: "weyes.co.kr",
     siteName: "위예스(WEYES)",
     images: [
       {
