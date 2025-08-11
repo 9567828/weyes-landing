@@ -1,8 +1,57 @@
+"use client";
+import { useAnimation } from "motion/react";
 import style from "../styles/module/targetsms.module.css";
+import { useInView } from "react-intersection-observer";
+import { useEffect } from "react";
+import { motion } from "framer-motion";
+
+const bottomList = [
+  {
+    title: "데이터 분석",
+    src: "/imgs/icons/ic_pie-chart.svg",
+    content:
+      "3억 3천 건 이상의 데이터를 성별·연령·지역·소비 패턴을 다각도로 분석 후 전환 가능성이 높은 고객군만 세밀하게 추출합니다.",
+  },
+  {
+    title: "효율적 광고",
+    src: "/imgs/icons/ic_megaphone.svg",
+    content: "정확히 반응할 고객에게만 메시지를 전달해 불필요한 발송을 최소화하고, 광고 효율을 최대화합니다.",
+  },
+];
+
+const container = {
+  hidden: { opacity: 1 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.5,
+      delayChildren: 0.5,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: -20 },
+  visible: { opacity: 1, y: 0 },
+};
 
 export default function TargetSMS() {
+  const controls = useAnimation();
+
+  const { ref, inView } = useInView({
+    triggerOnce: false,
+    threshold: 0.3,
+  });
+  useEffect(() => {
+    if (inView) {
+      controls.start("visible");
+    } else {
+      controls.start("hidden");
+    }
+  }, [inView, controls]);
+
   return (
-    <section id="target" className={style.section}>
+    <section id="target" className={style.section} ref={ref}>
       <div className={style.inner}>
         <div className={style.titWrap}>
           <h1 className={`head-medium ${style.titHead}`}>3억 3천개의 모수 속, 정밀데이터 타겟팅의 새로운 기준</h1>
@@ -34,14 +83,17 @@ export default function TargetSMS() {
             <p className="head-bold">타켓문자</p>
           </div>
         </div>
-        <div className={style.bottom}>
-          <p className="title-bold">정확하게 도달하는 마켓팅의 시작</p>
-          <p className="body-medium">
-            WEYES 타겟문자는 3억 3천 건 이상의 모수를 데이터베이스화하여, 성별·연령·지역·소비 패턴을 다각도로 분석 후 전환
-            가능성이 높은 고객군만 세밀하게 추출해 불필요한 발송을 최소화하고, 광고 효율을 최대화합니다. 광고비는 줄이고, 정확히
-            반응할 고객에게만 메시지를 전달하는 전략이 곧 WEYES 타겟문자의 가장 큰 경쟁력입니다.
-          </p>
-        </div>
+        <motion.div className={style.bottom} variants={container} initial="hidden" animate={controls}>
+          {bottomList.map((v, i) => (
+            <motion.div key={i} className={style.card} variants={item}>
+              <div className={style.cardHead}>
+                <img src={v.src} alt={v.title} />
+                <p className="title-medium">{v.title}</p>
+              </div>
+              <p style={{ textAlign: "justify" }}>{v.content}</p>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

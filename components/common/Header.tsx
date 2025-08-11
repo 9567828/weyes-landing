@@ -3,11 +3,12 @@
 import { useScroll } from "@/hooks/useScroll";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import PrimaryBtn from "./PrimaryBtn";
 
 const menuList = [
   { href: "#about", name: "회사소개" },
-  { href: "#bulk", name: "대량문자" },
-  { href: "#target", name: "타겟문자" },
+  { href: "#bulk", name: "대량/타겟문자" },
+  // { href: "#target", name: "타겟문자" },
   { href: "#cpa", name: "CPA" },
 ];
 
@@ -42,9 +43,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a href="#qna" className="qna-btn body-medium mobile">
-            문의하기
-          </a>
+          <PrimaryBtn href="#qna" className="qna-btn mobile" label="문의하기" />
         </nav>
       </header>
       <motion.aside
@@ -52,15 +51,16 @@ export default function Header() {
         initial={{ visibility: "hidden" }}
         animate={{ visibility: isOpen ? "visible" : "hidden" }}
       >
+        <div className="lnb-bg" onClick={() => handleOpenSide("close")}></div>
         <motion.div
           className="lnb-wrap"
           initial={{ transform: "translateX(-250px)" }}
           animate={{ transform: isOpen ? "translateX(0)" : "translateX(-250px)" }}
         >
           <div className="lnb-head">
-            <div className="logo-img">
+            <a href="#hero" className="logo-img">
               <img src="/imgs/icons/logo-symbol.svg" alt="위예스로고" />
-            </div>
+            </a>
             <button onClick={() => handleOpenSide("close")}>
               <img src="/imgs/icons/ic_Close_lnb.svg" alt="메뉴닫기" />
             </button>
@@ -74,9 +74,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a href="#qna" className="qna-btn body-medium">
-            문의하기
-          </a>
+          <PrimaryBtn href="#qna" className="qna-btn" label="문의하기" target="" />
         </motion.div>
       </motion.aside>
     </>

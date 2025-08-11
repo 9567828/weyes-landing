@@ -48,6 +48,14 @@
     flex-direction: column;
     gap: 4px;
   }
+  label {
+    span {
+      font-size: var(--captionL-size);
+      font-weight: var(--regular);
+      color: var(--red);
+      margin-left: 5px;
+    }
+  }
 }
 
 .userInfo {
@@ -77,6 +85,7 @@
 }
 
 .fileWrap {
+  width: 100%;
   .fileUpload {
     display: flex;
     /* justify-content: center; */
@@ -96,21 +105,35 @@
   }
 
   .uploadList {
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
+    gap: 10px;
     padding: 0 10px;
-    div {
+    .file {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       button {
         width: 20px;
         height: 20px;
+        cursor: pointer;
         img {
           width: 100%;
           height: 100%;
+        }
+      }
+      div {
+        width: 50%;
+        display: flex;
+        align-items: center;
+        .eclips {
+          /* width: 50%; */
+          white-space : nowrap;
+          text-overflow: ellipsis;
+          overflow: hidden;
         }
       }
     }

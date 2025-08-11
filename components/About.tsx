@@ -4,6 +4,7 @@ import { useInView } from "react-intersection-observer";
 import style from "../styles/module/about.module.css";
 import { motion, useAnimation } from "framer-motion";
 import { useEffect } from "react";
+import PrimaryBtn from "./common/PrimaryBtn";
 
 const contentList = [
   "단순한 광고 대행이 아닌, 고객의 성장을 함께 고민 합니다.",
@@ -25,7 +26,7 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: -20 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -46,7 +47,6 @@ export default function About() {
 
   return (
     <section id="about" className={style.section} ref={ref}>
-      {/* <div className={style.bg}></div> */}
       <div className={style.column}>
         <p className={`head-medium ${style.head}`}>
           WEYES는 ‘We Yes, 우리는 할 수 있다’는
@@ -106,6 +106,13 @@ export default function About() {
                   <p className={`body-medium ${style.txt}`}>{txt}</p>
                 </motion.div>
               ))}
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: contentList.length * 0.5 + 0.3 }}
+            >
+              <PrimaryBtn href="#qna" label="문의하기" />
             </motion.div>
           </div>
         </div>

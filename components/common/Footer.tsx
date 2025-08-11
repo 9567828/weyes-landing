@@ -6,10 +6,13 @@ export default function Footer() {
       </div>
       <div className="right">
         <div className="sns-wrap">
-          <a href="">
+          <a href="https://happysms.co.kr/" target="_blank">
+            <img src="/imgs/icons/ic_home.svg" alt="위예스행복문자" />
+          </a>
+          <a href="https://www.instagram.com/happy._.sms" target="_blank">
             <img src="/imgs/icons/ic_instagram.svg" alt="위예스인스타그램" />
           </a>
-          <a href="">
+          <a href="https://blog.naver.com/happy_sms_/223879560456" target="_blank">
             <img src="/imgs/icons/ic_blog.svg" alt="위예스블로그" />
           </a>
         </div>

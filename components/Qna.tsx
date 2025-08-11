@@ -5,6 +5,10 @@ import style from "../styles/module/qna.module.css";
 import PrivateTerms from "./PrivateTerms";
 import useMediaQuery from "@/utils/useMediaQuery";
 
+interface IQna {
+  qnaRef: any;
+}
+
 const checkList = [
   { id: "bulkCheckd", title: "대량문자", default: true },
   { id: "targetCheckd", title: "타겟문자", default: false },
@@ -14,7 +18,7 @@ const checkList = [
 
 const emailRegex = /^[a-zA-Z0-9+-\_.]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
 
-export default function Qna() {
+export default function Qna({ qnaRef }: IQna) {
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [name, setName] = useState("");
   const [emailValue, setEmailValue] = useState("");
@@ -103,7 +107,7 @@ export default function Qna() {
       return combined;
     });
 
-    e.target.value = ""; // 같은 파일 또 첨부 가능하도록 초기화
+    e.target.value = "";
   };
 
   const handleRemoveFile = (index: number) => {
@@ -137,6 +141,21 @@ export default function Qna() {
       document.body.style.removeProperty("overflow");
     }
   }, [isTermsOpen]);
+
+  // 파일의 확장자
+  const getFileExtension = (fileName: string): string => {
+    const parts = fileName.split(".");
+    return parts.length > 1 ? `.${parts.pop()}` : "";
+  };
+
+  // 확장자 없는 파일명
+  const getFileNameWithoutExtension = (fileName: string): string => {
+    const parts = fileName.split(".");
+    if (parts.length > 1) {
+      parts.pop();
+    }
+    return parts.join(".");
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -197,14 +216,14 @@ export default function Qna() {
   };
 
   return (
-    <section id="qna" className={style.section}>
+    <section id="qna" className={style.section} ref={qnaRef}>
       <h1 className={`head-bold ${style.qnaTit}`}>문의하기</h1>
       <form action="" className={style.qnaForm} onSubmit={handleSubmit} encType="multipart/form-data">
         <div className={style.qnaBox}>
           <div className={style.userInfo}>
             <div className={style.inputWrap}>
               <label htmlFor="inputName" className="body-medium">
-                이름
+                이름<span>*</span>
               </label>
               <input
                 type="text"
@@ -218,7 +237,7 @@ export default function Qna() {
             </div>
             <div className={style.inputWrap}>
               <label htmlFor="phone" className="body-medium">
-                연락처
+                연락처<span>*</span>
               </label>
               <input
                 type="tel"
@@ -235,7 +254,7 @@ export default function Qna() {
           <div className="inputWrapper">
             <div className={style.inputWrap}>
               <label htmlFor="email" className="body-medium">
-                이메일
+                이메일<span>*</span>
               </label>
               <input
                 type="text"
@@ -268,10 +287,10 @@ export default function Qna() {
             ))}
           </div>
           <div className={style.textWrap}>
-            <label htmlFor="" className="body-medium">
-              문의사항
+            <label htmlFor="qnaContent" className="body-medium">
+              문의사항<span>*</span>
             </label>
-            <textarea name="" id="" className="body-regular" onChange={onChangeText} value={message} />
+            <textarea name="qnaContent" id="qnaContent" className="body-regular" onChange={onChangeText} value={message} />
           </div>
           <div className={style.fileWrap}>
             <div className={style.fileUpload}>
@@ -279,12 +298,16 @@ export default function Qna() {
               <label htmlFor="file" className="caption-medium">
                 파일첨부
               </label>
+              <p className="caption-regular">(최대3개 / 각 파일 5MB 까지)</p>
               <input type="file" name="file" id="file" onChange={handleFileChange} multiple key={files.length} />
             </div>
             <div className={style.uploadList}>
               {files.map((f, i) => (
-                <div key={i}>
-                  <p>{f.name}</p>
+                <div key={i} className={style.file}>
+                  <div>
+                    <p className={style.eclips}>{getFileNameWithoutExtension(f.name)}</p>
+                    <p>{getFileExtension(f.name)}</p>
+                  </div>
                   <button type="button" onClick={() => handleRemoveFile(i)}>
                     <img src="/imgs/icons/ic_trash3-fill.svg" alt="첨부삭제" />
                   </button>

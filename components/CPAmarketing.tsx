@@ -6,6 +6,7 @@ import { useAnimation } from "motion/react";
 import { useInView } from "react-intersection-observer";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
+import PrimaryBtn from "./common/PrimaryBtn";
 
 const cardList = [
   {
@@ -29,9 +30,8 @@ const cardList = [
 ];
 
 const textVariants: Variants = {
-  hidden: { opacity: 0, x: 0 },
+  hidden: { opacity: 0 },
   visible: {
-    x: 20,
     opacity: 1,
     transition: {
       staggerChildren: 0.5,
@@ -41,8 +41,8 @@ const textVariants: Variants = {
 };
 
 const item = {
-  hidden: { opacity: 0, x: 0 },
-  visible: { opacity: 1, x: 20 },
+  hidden: { opacity: 0, x: -20 },
+  visible: { opacity: 1, x: 0 },
 };
 
 export default function CPAmarketing() {
@@ -105,9 +105,22 @@ export default function CPAmarketing() {
               </motion.div>
             ))}
           </motion.div>
-          <p className="title-medium" style={{ textAlign: "center" }}>
+          <motion.div
+            className="title-medium"
+            style={{ textAlign: "center" }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: cardList.length * 0.5 + 0.3 }}
+          >
             확실한 성과를 원하는 순간, 답은 WEYES CPA입니다.
-          </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: cardList.length * 0.6 + 0.4 }}
+          >
+            <PrimaryBtn href="https://happysms.co.kr/" target="_blank" isBlank={true} label="지금시작하기" />
+          </motion.div>
         </div>
         <div className={style.imgWrap}>
           <img src="/imgs/section_img.svg" alt="위예스 cpa 마케팅" />
