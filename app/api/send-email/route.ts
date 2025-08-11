@@ -6,17 +6,17 @@ export async function POST(request: Request) {
 
   const transporter = nodemailer.createTransport({
     service: "naver",
-    host: "smtp.naver.com", // SMTP 서버명
-    port: 465, // SMTP 포트
+    host: "smtp.naver.com",
+    port: 587,
     auth: {
-      user: process.env.NAVER_USER, // 네이버 아이디
-      pass: process.env.NAVER_PASS, // 발급하여 저장한 비밀 번호
+      user: process.env.NAVER_USER,
+      pass: process.env.NAVER_PASS,
     },
   });
 
   const mailOptions = {
     from: process.env.NAVER_USER,
-    to: process.env.NAVER_USER, // 자기자신한테 받을 수도 있음
+    to: process.env.NAVER_USER,
     replyTo: emailValue,
     subject: `[문의] ${name}/${emailValue}`,
     text: `
