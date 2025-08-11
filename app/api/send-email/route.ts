@@ -8,6 +8,7 @@ export async function POST(request: Request) {
     service: "naver",
     host: "smtp.naver.com",
     port: 587,
+    secure: false,
     auth: {
       user: process.env.NAVER_USER,
       pass: process.env.NAVER_PASS,
